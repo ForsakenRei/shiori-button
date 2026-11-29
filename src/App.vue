@@ -20,6 +20,11 @@ const {
   lastModified,
   volume,
   setVolume,
+  topOpen,
+  topLoading,
+  topError,
+  topList,
+  toggleTop,
 } = pageLogic();
 </script>
 
@@ -87,6 +92,28 @@ const {
         rel="noopener noreferrer">Github</a>
     </div>
   </footer>
+  <button class="top-played-toggle" @click="toggleTop" :aria-expanded="topOpen" aria-controls="top-played-panel"
+    title="排行榜">
+    🏆 排行榜
+  </button>
+  <aside v-if="topOpen" id="top-played-panel" class="top-played-panel">
+    <div class="top-played-header">
+      <span>播放量 Top 20</span>
+      <button class="top-played-close" @click="toggleTop" aria-label="关闭">✕</button>
+    </div>
+    <div v-if="topLoading && topList.length === 0" class="top-played-empty">加载中…</div>
+    <div v-else-if="topError && topList.length === 0" class="top-played-empty">加载失败了…</div>
+    <div v-else-if="topList.length === 0" class="top-played-empty">还没有数据…</div>
+    <ol v-else class="top-played-list">
+      <li v-for="(audio, i) in topList" :key="audio.path">
+        <button class="top-played-item" @click="playAudio(audio.path)">
+          <span class="top-played-rank" :class="'rank-' + (i + 1)">{{ i + 1 }}</span>
+          <span class="top-played-name">{{ audio.displayName }}</span>
+          <span class="top-played-count">{{ audio.count }}</span>
+        </button>
+      </li>
+    </ol>
+  </aside>
   <button v-show="showTopButton" class="to-top-btn" @click="scrollToTop" @mouseenter="hovering = true"
     @mouseleave="hovering = false" :style="{ opacity: hovering ? 1 : 0.7 }">
     ⬆

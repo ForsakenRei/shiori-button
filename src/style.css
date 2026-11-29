@@ -439,3 +439,131 @@ label {
 .navbar-title:hover {
   text-decoration: underline;
 }
+
+.top-played-toggle {
+  position: fixed;
+  top: 5.5rem;
+  right: 1%;
+  z-index: 1001;
+  background: #4A90E2;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 0.5em 1em;
+  font-weight: bold;
+  box-shadow: 0 2px 8px #0003;
+}
+.top-played-toggle:hover {
+  background: #1a76c1;
+}
+
+.top-played-panel {
+  position: fixed;
+  top: 8.5rem;
+  right: 1%;
+  z-index: 1001;
+  width: 300px;
+  max-height: calc(100vh - 11rem);
+  display: flex;
+  flex-direction: column;
+  background: #ffffffee;
+  color: #213547;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px #0003;
+  overflow: hidden;
+  text-align: left;
+}
+
+.top-played-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6em 0.8em;
+  background: #4A90E2CC;
+  color: #fff;
+  font-weight: bold;
+}
+
+.top-played-close {
+  background: transparent;
+  color: #fff;
+  border: none;
+  padding: 0.1em 0.4em;
+  font-size: 1em;
+}
+.top-played-close:hover {
+  background: #ffffff33;
+}
+
+.top-played-empty {
+  padding: 1em;
+  text-align: center;
+  color: #666;
+}
+
+.top-played-list {
+  list-style: none;
+  margin: 0;
+  padding: 0.4em;
+  overflow-y: auto;
+}
+
+.top-played-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: 100%;
+  padding: 0.35em 0.5em;
+  background: transparent;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  text-align: left;
+}
+.top-played-item:hover {
+  background: #5C4325;
+  color: #f0f0f0;
+}
+
+.top-played-rank {
+  flex: 0 0 1.6em;
+  height: 1.6em;
+  line-height: 1.6em;
+  border-radius: 50%;
+  background: #E4F4FB;
+  color: #00093B;
+  font-size: 0.85em;
+  font-weight: bold;
+  text-align: center;
+}
+.top-played-rank.rank-1 { background: #f5c542; }
+.top-played-rank.rank-2 { background: #c9d1d9; }
+.top-played-rank.rank-3 { background: #d99a6c; }
+
+.top-played-name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.top-played-count {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9em;
+  opacity: 0.75;
+}
+
+@media (max-width: 600px) {
+  .top-played-toggle {
+    top: auto;
+    bottom: calc(10% + 4rem);
+  }
+  .top-played-panel {
+    top: auto;
+    bottom: calc(10% + 7rem);
+    left: 0.5em;
+    right: 0.5em;
+    width: auto;
+    max-height: 60vh;
+  }
+}

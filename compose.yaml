@@ -7,4 +7,6 @@ services:
       - "3001:3001"
     env_file:
       - .env
+    volumes:
+      - ./data:/app/data
     restart: always
