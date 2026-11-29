@@ -1,4 +1,5 @@
 import { ref, reactive, onMounted, computed, watch } from "vue";
+import { recordPlay, topPlayed } from "./topPlayed.js";
 
 const fileCount = ref(0);
 const lastModified = ref("");
@@ -49,6 +50,7 @@ export function pageLogic() {
   const continueRandom = ref(false);
   const loopAudio = ref(false);
   let randomPlayTimeout = null;
+  const top = topPlayed(audioList);
 
   async function fetchAudioList() {
     const res = await fetch("/audio/audioList.json");
@@ -96,8 +98,35 @@ export function pageLogic() {
     }
     audioElements[path].loop = loopAudio.value;
     audioElements[path].currentTime = 0;
-    audioElements[path].play().then(updateNowPlaying).catch(updateNowPlaying);
+    audioElements[path]
+      .play()
+      .then(() => {
+        updateNowPlaying();
+        countPlay(path);
+      })
+      .catch(updateNowPlaying);
     updateNowPlaying();
+  }
+
+  // Only count plays that actually started, and ignore re-triggers of the same
+  // clip within its own duration (capped), so spam-clicking doesn't inflate counts
+  // while short clips can still be counted again once they've finished.
+  const MAX_REPLAY_WINDOW_MS = 3000;
+  const FALLBACK_REPLAY_WINDOW_MS = 1000;
+  const lastCountedAt = {};
+
+  function countPlay(path) {
+    const aud = audioElements[path];
+    const durationMs = Number.isFinite(aud?.duration)
+      ? aud.duration * 1000
+      : FALLBACK_REPLAY_WINDOW_MS;
+    const windowMs = Math.min(durationMs, MAX_REPLAY_WINDOW_MS);
+    const now = performance.now();
+    if (now - (lastCountedAt[path] ?? -Infinity) < windowMs) return;
+    lastCountedAt[path] = now;
+    recordPlay(path).then((data) => {
+      if (data) top.applyCount(data.path, data.count);
+    });
   }
 
   function stopAll() {
@@ -188,5 +217,10 @@ export function pageLogic() {
     lastModified,
     volume,
     setVolume,
+    topOpen: top.open,
+    topLoading: top.loading,
+    topError: top.error,
+    topList: top.topList,
+    toggleTop: top.toggle,
   };
 }

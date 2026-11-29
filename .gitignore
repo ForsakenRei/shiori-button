@@ -25,3 +25,6 @@ dist-ssr
 
 .env
 .vscode
+
+# play count database
+data/
